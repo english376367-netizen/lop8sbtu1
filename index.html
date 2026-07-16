@@ -1,0 +1,790 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bài Tập Trắc Nghiệm Dịch Nghĩa Tiếng Anh</title>
+    <style>
+        :root {
+            --bg-color: #f4f7f6;
+            --container-bg: #ffffff;
+            --primary-color: #2c3e50;
+            --accent-color: #16a085;
+            --text-color: #2c3e50;
+            --text-muted: #7f8c8d;
+            --border-color: #e2e8f0;
+            --correct-color: #2ecc71;
+            --correct-bg: #e8f8f0;
+            --incorrect-color: #e74c3c;
+            --incorrect-bg: #fdedec;
+            --hover-bg: #f8fafc;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            line-height: 1.6;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: var(--container-bg);
+            padding: 40px;
+            border-radius: 12px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
+        }
+
+        header {
+            text-align: center;
+            border-bottom: 2px solid var(--border-color);
+            padding-bottom: 24px;
+            margin-bottom: 32px;
+        }
+
+        h1 {
+            color: var(--primary-color);
+            font-size: 24pt;
+            margin-bottom: 8px;
+        }
+
+        .subtitle {
+            color: var(--text-muted);
+            font-size: 11pt;
+        }
+
+        .section-title {
+            background-color: var(--primary-color);
+            color: white;
+            padding: 12px 20px;
+            border-radius: 6px;
+            margin: 32px 0 20px 0;
+            font-size: 14pt;
+            font-weight: 600;
+        }
+
+        .question-card {
+            background: #fff;
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            padding: 20px;
+            margin-bottom: 24px;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+
+        .question-card:hover {
+            box-shadow: 0 4px 12px rgba(0,0,0,0.03);
+        }
+
+        .question-num {
+            font-weight: bold;
+            color: var(--accent-color);
+            font-size: 11pt;
+            margin-bottom: 8px;
+            display: inline-block;
+        }
+
+        .question-text {
+            font-size: 12pt;
+            font-weight: 600;
+            color: var(--primary-color);
+            margin-bottom: 16px;
+            background-color: #f8fafc;
+            padding: 10px 15px;
+            border-left: 4px solid var(--accent-color);
+            border-radius: 0 4px 4px 0;
+        }
+
+        .options-list {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .option-item {
+            display: flex;
+            align-items: center;
+            padding: 12px 16px;
+            border: 1px solid var(--border-color);
+            border-radius: 6px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .option-item:hover {
+            background-color: var(--hover-bg);
+            border-color: #cbd5e1;
+        }
+
+        .option-item input[type="radio"] {
+            margin-right: 12px;
+            accent-color: var(--accent-color);
+            transform: scale(1.15);
+            cursor: pointer;
+        }
+
+        .option-label {
+            cursor: pointer;
+            width: 100%;
+            font-size: 10.5pt;
+        }
+
+        /* Result Styles */
+        .option-item.correct-choice {
+            background-color: var(--correct-bg) !important;
+            border-color: var(--correct-color) !important;
+            color: #1e7e34;
+            font-weight: 500;
+        }
+
+        .option-item.incorrect-choice {
+            background-color: var(--incorrect-bg) !important;
+            border-color: var(--incorrect-color) !important;
+            color: #bd2130;
+        }
+
+        .feedback {
+            margin-top: 12px;
+            font-size: 10pt;
+            font-weight: 500;
+            display: none;
+        }
+
+        .feedback.correct-text {
+            color: var(--correct-color);
+            display: block;
+        }
+
+        .feedback.incorrect-text {
+            color: var(--incorrect-color);
+            display: block;
+        }
+
+        .actions-bar {
+            position: sticky;
+            bottom: 0;
+            background: rgba(255, 255, 255, 0.95);
+            padding: 15px 0;
+            border-top: 2px solid var(--border-color);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 100;
+            backdrop-filter: blur(8px);
+        }
+
+        .btn {
+            padding: 12px 24px;
+            border: none;
+            border-radius: 6px;
+            font-size: 11pt;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .btn-submit {
+            background-color: var(--accent-color);
+            color: white;
+        }
+
+        .btn-submit:hover {
+            background-color: #12876f;
+        }
+
+        .btn-reset {
+            background-color: #7f8c8d;
+            color: white;
+        }
+
+        .btn-reset:hover {
+            background-color: #6c7a7b;
+        }
+
+        .score-board {
+            display: none;
+            background: #ebf5fb;
+            border: 2px solid #aed6f1;
+            padding: 20px;
+            border-radius: 8px;
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .score-text {
+            font-size: 16pt;
+            font-weight: bold;
+            color: #2e86c1;
+        }
+
+        @media (max-width: 600px) {
+            .container {
+                padding: 15px;
+            }
+            .actions-bar {
+                flex-direction: column;
+                gap: 10px;
+            }
+            .btn {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <header>
+        <h1>Bài Tập Trắc Nghiệm Dịch Nghĩa</h1>
+        <p class="subtitle">Chọn đáp án đúng nhất cho nghĩa tiếng Việt của mỗi câu dưới đây</p>
+    </header>
+
+    <div id="scoreBoard" class="score-board">
+        <p class="score-text" id="scoreValue"></p>
+    </div>
+
+    <form id="quizForm">
+        <!-- PHẦN 1 -->
+        <div class="section-title">Phần 1: Hoạt động tình nguyện & DIY</div>
+        
+        <!-- Q1 -->
+        <div class="question-card" data-correct="A">
+            <span class="question-num">Câu 1</span>
+            <div class="question-text">"I'm so happy to receive your email."</div>
+            <div class="options-list">
+                <label class="option-item"><input type="radio" name="q1" value="A"><span class="option-label">A. Tôi rất vui khi nhận được thư điện tử của bạn.</span></label>
+                <label class="option-item"><input type="radio" name="q1" value="B"><span class="option-label">B. Tôi rất buồn vì nhận được email từ bạn.</span></label>
+                <label class="option-item"><input type="radio" name="q1" value="C"><span class="option-label">C. Tôi hy vọng sẽ sớm nhận được thư của bạn.</span></label>
+                <label class="option-item"><input type="radio" name="q1" value="D"><span class="option-label">D. Tôi rất vui vì đã gửi email cho bạn.</span></label>
+            </div>
+            <div class="feedback"></div>
+        </div>
+
+        <!-- Q2 -->
+        <div class="question-card" data-correct="B">
+            <span class="question-num">Câu 2</span>
+            <div class="question-text">"Now I'm going to tell you about my leisure activities."</div>
+            <div class="options-list">
+                <label class="option-item"><input type="radio" name="q2" value="A"><span class="option-label">A. Bây giờ tôi muốn hỏi bạn về thời gian rảnh rỗi của bạn.</span></label>
+                <label class="option-item"><input type="radio" name="q2" value="B"><span class="option-label">B. Bây giờ tôi sẽ kể cho bạn nghe về các hoạt động giải trí của tôi.</span></label>
+                <label class="option-item"><input type="radio" name="q2" value="C"><span class="option-label">C. Hiện tại tôi đang tham gia các hoạt động giải trí cùng bạn.</span></label>
+                <label class="option-item"><input type="radio" name="q2" value="D"><span class="option-label">D. Bây giờ tôi sẽ kể cho bạn nghe về công việc hàng ngày của tôi.</span></label>
+            </div>
+            <div class="feedback"></div>
+        </div>
+
+        <!-- Q3 -->
+        <div class="question-card" data-correct="B">
+            <span class="question-num">Câu 3</span>
+            <div class="question-text">"It may sound strange, but the leisure activity I like best is volunteering."</div>
+            <div class="options-list">
+                <label class="option-item"><input type="radio" name="q3" value="A"><span class="option-label">A. Nghe có vẻ bình thường, nhưng hoạt động tôi thích nhất là làm tình nguyện.</span></label>
+                <label class="option-item"><input type="radio" name="q3" value="B"><span class="option-label">B. Nghe có vẻ lạ lẫm, nhưng hoạt động giải trí tôi thích nhất là làm tình nguyện.</span></label>
+                <label class="option-item"><input type="radio" name="q3" value="C"><span class="option-label">C. Có lẽ hơi kỳ lạ, nhưng hoạt động tôi ghét nhất là đi tình nguyện.</span></label>
+                <label class="option-item"><input type="radio" name="q3" value="D"><span class="option-label">D. Thật là kỳ lạ khi tôi không thích tham gia các hoạt động tình nguyện.</span></label>
+            </div>
+            <div class="feedback"></div>
+        </div>
+
+        <!-- Q4 -->
+        <div class="question-card" data-correct="C">
+            <span class="question-num">Câu 4</span>
+            <div class="question-text">"There is a volunteer club in my neighbourhood."</div>
+            <div class="options-list">
+                <label class="option-item"><input type="radio" name="q4" value="A"><span class="option-label">A. Có một câu lạc bộ tình nguyện ở trường học của tôi.</span></label>
+                <label class="option-item"><input type="radio" name="q4" value="B"><span class="option-label">B. Có một câu lạc bộ thể thao ở khu phố của tôi.</span></label>
+                <label class="option-item"><input type="radio" name="q4" value="C"><span class="option-label">C. Có một câu lạc bộ tình nguyện ở khu dân cư/láng giềng của tôi.</span></label>
+                <label class="option-item"><input type="radio" name="q4" value="D"><span class="option-label">D. Không có câu lạc bộ tình nguyện nào ở gần nhà tôi cả.</span></label>
+            </div>
+            <div class="feedback"></div>
+        </div>
+
+        <!-- Q5 -->
+        <div class="question-card" data-correct="B">
+            <span class="question-num">Câu 5</span>
+            <div class="question-text">"Last year I took part in one of their programmes."</div>
+            <div class="options-list">
+                <label class="option-item"><input type="radio" name="q5" value="A"><span class="option-label">A. Năm ngoái tôi đã tổ chức một trong những chương trình của họ.</span></label>
+                <label class="option-item"><input type="radio" name="q5" value="B"><span class="option-label">B. Năm ngoái tôi đã tham gia vào một trong những chương trình của họ.</span></label>
+                <label class="option-item"><input type="radio" name="q5" value="C"><span class="option-label">C. Năm tới tôi sẽ tham gia vào một chương trình của họ.</span></label>
+                <label class="option-item"><input type="radio" name="q5" value="D"><span class="option-label">D. Nhiều năm trước tôi đã từng tham gia câu lạc bộ của họ.</span></label>
+            </div>
+            <div class="feedback"></div>
+        </div>
+
+        <!-- Q6 -->
+        <div class="question-card" data-correct="A">
+            <span class="question-num">Câu 6</span>
+            <div class="question-text">"I really enjoyed the activities, so I decided to become a member."</div>
+            <div class="options-list">
+                <label class="option-item"><input type="radio" name="q6" value="A"><span class="option-label">A. Tôi thực sự thích các hoạt động đó, vì vậy tôi đã quyết định trở thành một thành viên.</span></label>
+                <label class="option-item"><input type="radio" name="q6" value="B"><span class="option-label">B. Tôi không thích các hoạt động này lắm nên đã quyết định rời câu lạc bộ.</span></label>
+                <label class="option-item"><input type="radio" name="q6" value="C"><span class="option-label">C. Tôi rất thích các hoạt động này, vì vậy tôi muốn rủ bạn cùng tham gia.</span></label>
+                <label class="option-item"><input type="radio" name="q6" value="D"><span class="option-label">D. Tôi thực sự thích các hoạt động đó, vì vậy tôi đã quyết định thành lập câu lạc bộ.</span></label>
+            </div>
+            <div class="feedback"></div>
+        </div>
+
+        <!-- Q7 -->
+        <div class="question-card" data-correct="C">
+            <span class="question-num">Câu 7</span>
+            <div class="question-text">"Our volunteer club mostly helps the elderly in our neighbourhood."</div>
+            <div class="options-list">
+                <label class="option-item"><input type="radio" name="q7" value="A"><span class="option-label">A. Câu lạc bộ tình nguyện của chúng tôi chủ yếu giúp đỡ trẻ em ở khu phố.</span></label>
+                <label class="option-item"><input type="radio" name="q7" value="B"><span class="option-label">B. Câu lạc bộ tình nguyện của chúng tôi thỉnh thoảng mới giúp đỡ người già ở khu phố.</span></label>
+                <label class="option-item"><input type="radio" name="q7" value="C"><span class="option-label">C. Câu lạc bộ tình nguyện của chúng tôi chủ yếu giúp đỡ những người lớn tuổi trong khu phố của chúng tôi.</span></label>
+                <label class="option-item"><input type="radio" name="q7" value="D"><span class="option-label">D. Câu lạc bộ tình nguyện của chúng tôi luôn hỗ trợ tất cả mọi người trong khu phố.</span></label>
+            </div>
+            <div class="feedback"></div>
+        </div>
+
+        <!-- Q8 -->
+        <div class="question-card" data-correct="C">
+            <span class="question-num">Câu 8</span>
+            <div class="question-text">"We go to their home and help them with housework."</div>
+            <div class="options-list">
+                <label class="option-item"><input type="radio" name="q8" value="A"><span class="option-label">A. Chúng tôi đến nhà của họ và cùng họ nấu ăn.</span></label>
+                <label class="option-item"><input type="radio" name="q8" value="B"><span class="option-label">B. Chúng tôi mời họ đến nhà và giúp họ làm việc nhà.</span></label>
+                <label class="option-item"><input type="radio" name="q8" value="C"><span class="option-label">C. Chúng tôi đến nhà của họ và giúp họ làm công việc nhà.</span></label>
+                <label class="option-item"><input type="radio" name="q8" value="D"><span class="option-label">D. Chúng tôi đến nhà của họ để sửa sang lại nhà cửa.</span></label>
+            </div>
+            <div class="feedback"></div>
+        </div>
+
+        <!-- Q9 -->
+        <div class="question-card" data-correct="A">
+            <span class="question-num">Câu 9</span>
+            <div class="question-text">"We also talk and read books to them."</div>
+            <div class="options-list">
+                <label class="option-item"><input type="radio" name="q9" value="A"><span class="option-label">A. Chúng tôi cũng trò chuyện và đọc sách cho họ nghe.</span></label>
+                <label class="option-item"><input type="radio" name="q9" value="B"><span class="option-label">B. Chúng tôi cũng dạy họ học và đọc sách cùng họ.</span></label>
+                <label class="option-item"><input type="radio" name="q9" value="C"><span class="option-label">C. Chúng tôi cũng nói chuyện và mượn sách của họ.</span></label>
+                <label class="option-item"><input type="radio" name="q9" value="D"><span class="option-label">D. Chúng tôi cũng tặng sách và nói chuyện với họ.</span></label>
+            </div>
+            <div class="feedback"></div>
+        </div>
+
+        <!-- Q10 -->
+        <div class="question-card" data-correct="A">
+            <span class="question-num">Câu 10</span>
+            <div class="question-text">"Besides volunteering, I also love drawing and doing DIY."</div>
+            <div class="options-list">
+                <label class="option-item"><input type="radio" name="q10" value="A"><span class="option-label">A. Ngoài việc làm tình nguyện, tôi cũng thích vẽ và tự làm đồ thủ công (DIY).</span></label>
+                <label class="option-item"><input type="radio" name="q10" value="B"><span class="option-label">B. Bên cạnh việc làm tình nguyện, tôi chỉ thích vẽ tranh nghệ thuật.</span></label>
+                <label class="option-item"><input type="radio" name="q10" value="C"><span class="option-label">C. Thay vì làm tình nguyện, tôi thích vẽ tranh và tự làm đồ thủ công (DIY) hơn.</span></label>
+                <label class="option-item"><input type="radio" name="q10" value="D"><span class="option-label">D. Ngoài việc làm tình nguyện, tôi còn thích vẽ và đi mua sắm đồ dùng.</span></label>
+            </div>
+            <div class="feedback"></div>
+        </div>
+
+        <!-- Q11 -->
+        <div class="question-card" data-correct="B">
+            <span class="question-num">Câu 11</span>
+            <div class="question-text">"I can make paper flowers and flower vases from used bottles."</div>
+            <div class="options-list">
+                <label class="option-item"><input type="radio" name="q11" value="A"><span class="option-label">A. Tôi có thể mua hoa giấy và bình hoa làm từ chai nhựa cũ.</span></label>
+                <label class="option-item"><input type="radio" name="q11" value="B"><span class="option-label">B. Tôi có thể tự làm hoa giấy và lọ cắm hoa từ những chiếc chai đã qua sử dụng.</span></label>
+                <label class="option-item"><input type="radio" name="q11" value="C"><span class="option-label">C. Tôi thích làm hoa giấy và trang trí bình hoa bằng những chiếc chai cũ.</span></label>
+                <label class="option-item"><input type="radio" name="q11" value="D"><span class="option-label">D. Tôi có thể cắm hoa giấy vào các lọ hoa làm từ chai thủy tinh mới.</span></label>
+            </div>
+            <div class="feedback"></div>
+        </div>
+
+
+        <!-- PHẦN 2 -->
+        <div class="section-title">Phần 2: Hoạt động leo núi</div>
+
+        <!-- Q12 -->
+        <div class="question-card" data-correct="B">
+            <span class="question-num">Câu 12</span>
+            <div class="question-text">"There are a lot of pastimes that young people like, and one of them is mountain climbing."</div>
+            <div class="options-list">
+                <label class="option-item"><input type="radio" name="q12" value="A"><span class="option-label">A. Có rất ít trò tiêu khiển mà giới trẻ thích, và một trong số đó là leo núi.</span></label>
+                <label class="option-item"><input type="radio" name="q12" value="B"><span class="option-label">B. Có rất nhiều trò tiêu khiển mà những người trẻ tuổi yêu thích, và một trong số đó là leo núi.</span></label>
+                <label class="option-item"><input type="radio" name="q12" value="C"><span class="option-label">C. Giới trẻ thích rất nhiều hoạt động ngoài trời, tiêu biểu là môn leo núi.</span></label>
+                <label class="option-item"><input type="radio" name="q12" value="D"><span class="option-label">D. Có nhiều sở thích mà người lớn tuổi thích, và một trong số đó là leo núi.</span></label>
+            </div>
+            <div class="feedback"></div>
+        </div>
+
+        <!-- Q13 -->
+        <div class="question-card" data-correct="A">
+            <span class="question-num">Câu 13</span>
+            <div class="question-text">"It is an active leisure activity that people can do either indoors or outdoors."</div>
+            <div class="options-list">
+                <label class="option-item"><input type="radio" name="q13" value="A"><span class="option-label">A. Đó là một hoạt động giải trí năng động mà mọi người có thể chơi ở trong nhà hoặc ngoài trời.</span></label>
+                <label class="option-item"><input type="radio" name="q13" value="B"><span class="option-label">B. Đây là hoạt động giải trí thụ động mà mọi người chỉ có thể chơi ở ngoài trời.</span></label>
+                <label class="option-item"><input type="radio" name="q13" value="C"><span class="option-label">C. Đó là một hoạt động giải trí nhẹ nhàng mà mọi người có thể chơi ở trong nhà lẫn ngoài trời.</span></label>
+                <label class="option-item"><input type="radio" name="q13" value="D"><span class="option-label">D. Đây là một môn thể thao mạo hiểm đòi hỏi người chơi phải ở ngoài trời suốt cả ngày.</span></label>
+            </div>
+            <div class="feedback"></div>
+        </div>
+
+        <!-- Q14 -->
+        <div class="question-card" data-correct="A">
+            <span class="question-num">Câu 14</span>
+            <div class="question-text">"If you go climbing outdoors, it is a great way to increase your strength and enjoy nature at the same time."</div>
+            <div class="options-list">
+                <label class="option-item"><input type="radio" name="q14" value="A"><span class="option-label">A. Nếu bạn đi leo núi ngoài trời, đó là cách tuyệt vời để tăng cường thể lực và đồng thời tận hưởng thiên nhiên.</span></label>
+                <label class="option-item"><input type="radio" name="q14" value="B"><span class="option-label">B. Đi leo núi ngoài trời giúp bạn thư giãn đầu óc và hòa mình vào thiên nhiên hoang dã.</span></label>
+                <label class="option-item"><input type="radio" name="q14" value="C"><span class="option-label">C. Nếu bạn leo núi ngoài trời, đó là một cách hay để kiểm tra sức mạnh bản thân và bảo vệ thiên nhiên.</span></label>
+                <label class="option-item"><input type="radio" name="q14" value="D"><span class="option-label">D. Khi bạn leo núi trong nhà, bạn vừa tăng được sức mạnh vừa có thể ngắm nhìn thiên nhiên xung quanh.</span></label>
+            </div>
+            <div class="feedback"></div>
+        </div>
+
+        <!-- Q15 -->
+        <div class="question-card" data-correct="B">
+            <span class="question-num">Câu 15</span>
+            <div class="question-text">"You can even set up your own climbing wall in your backyard or inside your home."</div>
+            <div class="options-list">
+                <label class="option-item"><input type="radio" name="q15" value="A"><span class="option-label">A. Bạn thậm chí có thể mua một bức tường leo núi đặt ở ngoài sân vườn nhà mình.</span></label>
+                <label class="option-item"><input type="radio" name="q15" value="B"><span class="option-label">B. Bạn thậm chí có thể tự dựng một bức tường leo núi ngay tại sân sau hoặc ở trong nhà của mình.</span></label>
+                <label class="option-item"><input type="radio" name="q15" value="C"><span class="option-label">C. Bạn có thể xây dựng một bức tường leo núi lớn ở sân trước hoặc trong phòng ngủ.</span></label>
+                <label class="option-item"><input type="radio" name="q15" value="D"><span class="option-label">D. Bạn nên tự lắp đặt một bức tường leo núi ở ngoài sân sau thay vì ở trong nhà.</span></label>
+            </div>
+            <div class="feedback"></div>
+        </div>
+
+        <!-- Q16 -->
+        <div class="question-card" data-correct="B">
+            <span class="question-num">Câu 16</span>
+            <div class="question-text">"This way you don't have to go out and still can keep fit and enjoy the activity."</div>
+            <div class="options-list">
+                <label class="option-item"><input type="radio" name="q16" value="A"><span class="option-label">A. Bằng cách này, bạn phải đi ra ngoài thường xuyên để giữ dáng và tận hưởng hoạt động.</span></label>
+                <label class="option-item"><input type="radio" name="q16" value="B"><span class="option-label">B. Cách này giúp bạn không cần đi ra ngoài mà vẫn có thể giữ dáng và tận hưởng hoạt động này.</span></label>
+                <label class="option-item"><input type="radio" name="q16" value="C"><span class="option-label">C. Bằng cách này, bạn vừa không cần ra ngoài vừa tiết kiệm tiền mà vẫn giữ được vóc dáng đẹp.</span></label>
+                <label class="option-item"><input type="radio" name="q16" value="D"><span class="option-label">D. Cách này giúp bạn có thể ở nhà cả ngày để nghỉ ngơi thay vì tham gia hoạt động leo núi.</span></label>
+            </div>
+            <div class="feedback"></div>
+        </div>
+
+        <!-- Q17 -->
+        <div class="question-card" data-correct="B">
+            <span class="question-num">Câu 17</span>
+            <div class="question-text">"So how can you start mountain climbing?"</div>
+            <div class="options-list">
+                <label class="option-item"><input type="radio" name="q17" value="A"><span class="option-label">A. Vậy bạn nghĩ thế nào về việc bắt đầu leo núi?</span></label>
+                <label class="option-item"><input type="radio" name="q17" value="B"><span class="option-label">B. Vậy làm thế nào để bạn có thể bắt đầu bộ môn leo núi?</span></label>
+                <label class="option-item"><input type="radio" name="q17" value="C"><span class="option-label">C. Vậy khi nào thì bạn nên bắt đầu đi leo núi?</span></label>
+                <label class="option-item"><input type="radio" name="q17" value="D"><span class="option-label">D. Vậy bạn đã chuẩn bị những gì để bắt đầu leo núi?</span></label>
+            </div>
+            <div class="feedback"></div>
+        </div>
+
+        <!-- Q18 -->
+        <div class="question-card" data-correct="A">
+            <span class="question-num">Câu 18</span>
+            <div class="question-text">"Many people take a class to learn how to climb and use their equipment effectively."</div>
+            <div class="options-list">
+                <label class="option-item"><input type="radio" name="q18" value="A"><span class="option-label">A. Nhiều người tham gia một lớp học để học cách leo núi và sử dụng thiết bị của họ một cách hiệu quả.</span></label>
+                <label class="option-item"><input type="radio" name="q18" value="B"><span class="option-label">B. Nhiều người tự học cách leo núi và sử dụng các trang thiết bị đắt tiền của họ.</span></label>
+                <label class="option-item"><input type="radio" name="q18" value="C"><span class="option-label">C. Rất nhiều người tham gia câu lạc bộ để học cách leo núi và bảo quản dụng cụ.</span></label>
+                <label class="option-item"><input type="radio" name="q18" value="D"><span class="option-label">D. Nhiều người phải đi học để biết cách leo núi an toàn và mua sắm trang thiết bị phù hợp.</span></label>
+            </div>
+            <div class="feedback"></div>
+        </div>
+
+        <!-- Q19 -->
+        <div class="question-card" data-correct="C">
+            <span class="question-num">Câu 19</span>
+            <div class="question-text">"Others join climbing clubs to make new friends with the same interest and go climbing together."</div>
+            <div class="options-list">
+                <label class="option-item"><input type="radio" name="q19" value="A"><span class="option-label">A. Những người khác tham gia các câu lạc bộ leo núi để tìm kiếm đồng đội và đi thi đấu cùng nhau.</span></label>
+                <label class="option-item"><input type="radio" name="q19" value="B"><span class="option-label">B. Một số người khác tự lập nhóm leo núi để làm quen với những người bạn có cùng sở thích.</span></label>
+                <label class="option-item"><input type="radio" name="q19" value="C"><span class="option-label">C. Những người khác tham gia các câu lạc bộ leo núi để kết bạn mới có cùng sở thích và đi leo núi cùng nhau.</span></label>
+                <label class="option-item"><input type="radio" name="q19" value="D"><span class="option-label">D. Nhiều người chọn tham gia câu lạc bộ để kết bạn với những người có chung đam mê thể thao.</span></label>
+            </div>
+            <div class="feedback"></div>
+        </div>
+
+        <!-- Q20 -->
+        <div class="question-card" data-correct="A">
+            <span class="question-num">Câu 20</span>
+            <div class="question-text">"If you are an active person and like outdoor activities, why don't you try this activity?"</div>
+            <div class="options-list">
+                <label class="option-item"><input type="radio" name="q20" value="A"><span class="option-label">A. Nếu bạn là một người năng động và thích các hoạt động ngoài trời, tại sao bạn không thử hoạt động này?</span></label>
+                <label class="option-item"><input type="radio" name="q20" value="B"><span class="option-label">B. Nếu bạn muốn trở thành một người năng động, tại sao bạn không thử tham gia hoạt động ngoài trời này?</span></label>
+                <label class="option-item"><input type="radio" name="q20" value="C"><span class="option-label">C. Nếu bạn thích các hoạt động ngoài trời, tại sao bạn lại không thử đi leo núi cùng tôi?</span></label>
+                <label class="option-item"><input type="radio" name="q20" value="D"><span class="option-label">D. Bạn là người năng động và thích hoạt động ngoài trời, vậy tại sao bạn chưa từng thử trò chơi này?</span></label>
+            </div>
+            <div class="feedback"></div>
+        </div>
+
+
+        <!-- PHẦN 3 -->
+        <div class="section-title">Phần 3: Đan len</div>
+
+        <!-- Q21 -->
+        <div class="question-card" data-correct="A">
+            <span class="question-num">Câu 21</span>
+            <div class="question-text">"My grandma and I share a pastime: knitting."</div>
+            <div class="options-list">
+                <label class="option-item"><input type="radio" name="q21" value="A"><span class="option-label">A. Bà tôi và tôi có chung một sở thích (trò tiêu khiển): đan lát.</span></label>
+                <label class="option-item"><input type="radio" name="q21" value="B"><span class="option-label">B. Bà tôi đã dạy cho tôi một trò tiêu khiển rất hay là đan len.</span></label>
+                <label class="option-item"><input type="radio" name="q21" value="C"><span class="option-label">C. Tôi và bà ngoại có cùng một thói quen hàng ngày là đan len.</span></label>
+                <label class="option-item"><input type="radio" name="q21" value="D"><span class="option-label">D. Tôi thường cùng bà tham gia hoạt động đan len vào lúc rảnh rỗi.</span></label>
+            </div>
+            <div class="feedback"></div>
+        </div>
+
+        <!-- Q22 -->
+        <div class="question-card" data-correct="B">
+            <span class="question-num">Câu 22</span>
+            <div class="question-text">"She taught me how to knit when I was ten years old."</div>
+            <div class="options-list">
+                <label class="option-item"><input type="radio" name="q22" value="A"><span class="option-label">A. Bà đã dạy tôi cách đan len từ khi tôi còn là một đứa trẻ mười tuổi.</span></label>
+                <label class="option-item"><input type="radio" name="q22" value="B"><span class="option-label">B. Bà đã dạy tôi cách đan len khi tôi lên mười tuổi.</span></label>
+                <label class="option-item"><input type="radio" name="q22" value="C"><span class="option-label">C. Bà đã hướng dẫn tôi tự đan áo len khi tôi tròn mười tuổi.</span></label>
+                <label class="option-item"><input type="radio" name="q22" value="D"><span class="option-label">D. Tôi đã tự học cách đan len từ bà khi tôi lên mười tuổi.</span></label>
+            </div>
+            <div class="feedback"></div>
+        </div>
+
+        <!-- Q23 -->
+        <div class="question-card" data-correct="B">
+            <span class="question-num">Câu 23</span>
+            <div class="question-text">"In the evening, we both sit in front of the TV and knit."</div>
+            <div class="options-list">
+                <label class="option-item"><input type="radio" name="q23" value="A"><span class="option-label">A. Vào buổi tối, cả hai chúng tôi đều vừa xem tivi vừa đan len.</span></label>
+                <label class="option-item"><input type="radio" name="q23" value="B"><span class="option-label">B. Vào buổi tối, cả hai chúng tôi cùng ngồi trước tivi và đan len.</span></label>
+                <label class="option-item"><input type="radio" name="q23" value="C"><span class="option-label">C. Vào mỗi tối, bà và tôi thường ngồi cạnh tivi để đan len cùng nhau.</span></label>
+                <label class="option-item"><input type="radio" name="q23" value="D"><span class="option-label">D. Chúng tôi thường ngồi đan len ở trước tivi suốt cả buổi tối.</span></label>
+            </div>
+            <div class="feedback"></div>
+        </div>
+
+        <!-- Q24 -->
+        <div class="question-card" data-correct="A">
+            <span class="question-num">Câu 24</span>
+            <div class="question-text">"Now I can knit scarves, hats, and even sweaters."</div>
+            <div class="options-list">
+                <label class="option-item"><input type="radio" name="q24" value="A"><span class="option-label">A. Bây giờ tôi đã có thể đan khăn quàng cổ, mũ và thậm chí cả áo len.</span></label>
+                <label class="option-item"><input type="radio" name="q24" value="B"><span class="option-label">B. Hiện tại tôi đang tập đan khăn quàng cổ, mũ và cả áo len nữa.</span></label>
+                <label class="option-item"><input type="radio" name="q24" value="C"><span class="option-label">C. Bây giờ tôi có thể đan được rất nhiều thứ như khăn quàng, mũ và áo khoác len.</span></label>
+                <label class="option-item"><input type="radio" name="q24" value="D"><span class="option-label">D. Cho đến nay tôi đã tự đan được khăn choàng, mũ len và áo len ấm.</span></label>
+            </div>
+            <div class="feedback"></div>
+        </div>
+
+        <!-- Q25 -->
+        <div class="question-card" data-correct="B">
+            <span class="question-num">Câu 25</span>
+            <div class="question-text">"I remember last year I had to find a birthday present for my dad."</div>
+            <div class="options-list">
+                <label class="option-item"><input type="radio" name="q25" value="A"><span class="option-label">A. Tôi nhớ năm ngoái tôi đã muốn làm một món quà sinh nhật cho bố tôi.</span></label>
+                <label class="option-item"><input type="radio" name="q25" value="B"><span class="option-label">B. Tôi nhớ năm ngoái tôi đã phải tìm một món quà sinh nhật cho bố của mình.</span></label>
+                <label class="option-item"><input type="radio" name="q25" value="C"><span class="option-label">C. Tôi nhớ vào ngày sinh nhật năm ngoái của bố, tôi đã đi tìm mua quà cho ông ấy.</span></label>
+                <label class="option-item"><input type="radio" name="q25" value="D"><span class="option-label">D. Tôi nhớ năm ngoái mình đã tự tay làm một món quà sinh nhật tặng bố.</span></label>
+            </div>
+            <div class="feedback"></div>
+        </div>
+
+        <!-- Q26 -->
+        <div class="question-card" data-correct="D">
+            <span class="question-num">Câu 26</span>
+            <div class="question-text">"Then I thought of knitting a sweater for him."</div>
+            <div class="options-list">
+                <label class="option-item"><input type="radio" name="q26" value="A"><span class="option-label">A. Sau đó, tôi đã nghĩ đến việc đan một chiếc áo len để tặng ông ấy.</span></label>
+                <label class="option-item"><input type="radio" name="q26" value="B"><span class="option-label">B. Và thế là tôi quyết định đan một chiếc áo len thật đẹp cho bố.</span></label>
+                <label class="option-item"><input type="radio" name="q26" value="C"><span class="option-label">C. Lúc đó tôi nảy ra ý định đan một chiếc áo len cho bố.</span></label>
+                <label class="option-item"><input type="radio" name="q26" value="D"><span class="option-label">D. Sau đó tôi đã nghĩ đến việc đan một chiếc áo len cho ông ấy (bố).</span></label>
+            </div>
+            <div class="feedback"></div>
+        </div>
+
+        <!-- Q27 -->
+        <div class="question-card" data-correct="A">
+            <span class="question-num">Câu 27</span>
+            <div class="question-text">"I searched the Internet for a day, and finally I found the pattern that came with a YouTube video showing me how to make a sweater."</div>
+            <div class="options-list">
+                <label class="option-item"><input type="radio" name="q27" value="A"><span class="option-label">A. Tôi đã tìm kiếm trên Internet suốt một ngày, và cuối cùng tôi đã tìm thấy mẫu đan đi kèm với một video trên YouTube hướng dẫn tôi cách làm một chiếc áo len.</span></label>
+                <label class="option-item"><input type="radio" name="q27" value="B"><span class="option-label">B. Tôi đã lên mạng tìm kiếm cả ngày và cuối cùng cũng thấy một video YouTube hướng dẫn chi tiết cách tự đan áo len.</span></label>
+                <label class="option-item"><input type="radio" name="q27" value="C"><span class="option-label">C. Sau một ngày tìm kiếm trên mạng, cuối cùng tôi đã tìm được công thức và mẫu thiết kế áo len trên YouTube.</span></label>
+                <label class="option-item"><input type="radio" name="q27" value="D"><span class="option-label">D. Tôi dành một ngày tra cứu Internet và cuối cùng tìm ra mẫu đan cùng video YouTube dạy cách đan áo len.</span></label>
+            </div>
+            <div class="feedback"></div>
+        </div>
+
+        <!-- Q28 -->
+        <div class="question-card" data-correct="B">
+            <span class="question-num">Câu 28</span>
+            <div class="question-text">"It took me a week to finish it."</div>
+            <div class="options-list">
+                <label class="option-item"><input type="radio" name="q28" value="A"><span class="option-label">A. Tôi đã mất đúng một tuần để có thể hoàn thành chiếc áo đó.</span></label>
+                <label class="option-item"><input type="radio" name="q28" value="B"><span class="option-label">B. Tôi đã mất một tuần để hoàn thành nó.</span></label>
+                <label class="option-item"><input type="radio" name="q28" value="C"><span class="option-label">C. Phải mất cả tuần trời tôi mới đan xong chiếc áo len này.</span></label>
+                <label class="option-item"><input type="radio" name="q28" value="D"><span class="option-label">D. Tôi đã dành ra một tuần để hoàn thành món quà đó.</span></label>
+            </div>
+            <div class="feedback"></div>
+        </div>
+
+        <!-- Q29 -->
+        <div class="question-card" data-correct="D">
+            <span class="question-num">Câu 29</span>
+            <div class="question-text">"Dad was so happy with the present and said it was his favourite sweater."</div>
+            <div class="options-list">
+                <label class="option-item"><input type="radio" name="q29" value="A"><span class="option-label">A. Bố đã rất vui với món quà và nói rằng đó là chiếc áo len mà ông yêu thích nhất.</span></label>
+                <label class="option-item"><input type="radio" name="q29" value="B"><span class="option-label">B. Bố tôi vô cùng hạnh phúc khi nhận quà và khen chiếc áo len rất đẹp.</span></label>
+                <label class="option-item"><input type="radio" name="q29" value="C"><span class="option-label">C. Bố rất thích món quà đó và bảo rằng đây sẽ là chiếc áo len yêu thích nhất của bố.</span></label>
+                <label class="option-item"><input type="radio" name="q29" value="D"><span class="option-label">D. Bố tôi rất vui mừng vì món quà và nói rằng đó là chiếc áo len ông thích nhất.</span></label>
+            </div>
+            <div class="feedback"></div>
+        </div>
+
+        <!-- Q30 -->
+        <div class="question-card" data-correct="B">
+            <span class="question-num">Câu 30</span>
+            <div class="question-text">"The best thing about knitting is that it makes you be more careful and patient."</div>
+            <div class="options-list">
+                <label class="option-item"><input type="radio" name="q30" value="A"><span class="option-label">A. Điều tốt nhất khi đan len là nó giúp bạn rèn luyện tính cẩn thận và kiên nhẫn hơn.</span></label>
+                <label class="option-item"><input type="radio" name="q30" value="B"><span class="option-label">B. Điểm tuyệt vời nhất của việc đan len là nó khiến bạn trở nên cẩn thận và kiên nhẫn hơn.</span></label>
+                <label class="option-item"><input type="radio" name="q30" value="C"><span class="option-label">C. Lợi ích lớn nhất của đan len là giúp người chơi ngày càng tỉ mỉ và kiên trì.</span></label>
+                <label class="option-item"><input type="radio" name="q30" value="D"><span class="option-label">D. Điều thú vị nhất ở bộ môn đan len là nó rèn cho bạn sự cẩn thận và kiên nhẫn.</span></label>
+            </div>
+            <div class="feedback"></div>
+        </div>
+
+        <!-- Q31 -->
+        <div class="question-card" data-correct="D">
+            <span class="question-num">Câu 31</span>
+            <div class="question-text">"Sometimes you drop stitches or hold the wool too tight, so you need to continually practise."</div>
+            <div class="options-list">
+                <label class="option-item"><input type="radio" name="q31" value="A"><span class="option-label">A. Đôi khi bạn bị tuột mũi đan hoặc cầm sợi len quá chặt, vì vậy bạn cần phải luyện tập liên tục.</span></label>
+                <label class="option-item"><input type="radio" name="q31" value="B"><span class="option-label">B. Thỉnh thoảng bạn sẽ đan sai mũi hoặc siết len quá chặt, nên việc luyện tập hàng ngày là rất cần thiết.</span></label>
+                <label class="option-item"><input type="radio" name="q31" value="C"><span class="option-label">C. Đôi lúc bạn làm rơi mũi đan hoặc giữ len quá chặt, do đó bạn cần phải thực hành thường xuyên.</span></label>
+                <label class="option-item"><input type="radio" name="q31" value="D"><span class="option-label">D. Đôi khi bạn bị tuột mũi khâu hoặc cầm len quá chặt, vì thế bạn cần phải liên tục luyện tập.</span></label>
+            </div>
+            <div class="feedback"></div>
+        </div>
+
+        <!-- Q32 -->
+        <div class="question-card" data-correct="A">
+            <span class="question-num">Câu 32</span>
+            <div class="question-text">"My grandma says knitting is magical because you can create anything you want with just wool and a pair of needles."</div>
+            <div class="options-list">
+                <label class="option-item"><input type="radio" name="q32" value="A"><span class="option-label">A. Bà tôi nói đan len rất kỳ diệu vì bạn có thể tạo ra bất cứ thứ gì mình muốn chỉ với len và một cặp kim đan.</span></label>
+                <label class="option-item"><input type="radio" name="q32" value="B"><span class="option-label">B. Bà tôi bảo đan len giống như phép thuật vậy, bạn có thể đan bất cứ thứ gì chỉ bằng một cuộn len và đôi kim đan.</span></label>
+                <label class="option-item"><input type="radio" name="q32" value="C"><span class="option-label">C. Bà tôi nói đan len thật kỳ diệu vì bạn có thể tự tay làm mọi thứ mình thích chỉ bằng len và kim đan.</span></label>
+                <label class="option-item"><input type="radio" name="q32" value="D"><span class="option-label">D. Theo lời bà tôi, đan len là một môn nghệ thuật kỳ diệu giúp tạo ra mọi thứ từ len và hai cây kim đan.</span></label>
+            </div>
+            <div class="feedback"></div>
+        </div>
+
+        <!-- Q33 -->
+        <div class="question-card" data-correct="B">
+            <span class="question-num">Câu 33</span>
+            <div class="question-text">"I love knitting!"</div>
+            <div class="options-list">
+                <label class="option-item"><input type="radio" name="q33" value="A"><span class="option-label">A. Tôi rất thích đan len!</span></label>
+                <label class="option-item"><input type="radio" name="q33" value="B"><span class="option-label">B. Tôi yêu việc đan len!</span></label>
+                <label class="option-item"><input type="radio" name="q33" value="C"><span class="option-label">C. Tôi đam mê đan len!</span></label>
+                <label class="option-item"><input type="radio" name="q33" value="D"><span class="option-label">D. Tôi thích học đan len!</span></label>
+            </div>
+            <div class="feedback"></div>
+        </div>
+
+        <div class="actions-bar">
+            <button type="button" class="btn btn-reset" onclick="resetQuiz()">Làm Lại</button>
+            <button type="button" class="btn btn-submit" onclick="submitQuiz()">Nộp Bài & Xem Điểm</button>
+        </div>
+    </form>
+</div>
+
+<script>
+    function submitQuiz() {
+        const questions = document.querySelectorAll('.question-card');
+        let score = 0;
+        let total = questions.length;
+        let unanswered = 0;
+
+        questions.forEach((card, index) => {
+            const correctAnswer = card.getAttribute('data-correct');
+            const qNum = index + 1;
+            const selectedInput = card.querySelector(`input[name="q${qNum}"]:checked`);
+            const feedbackDiv = card.querySelector('.feedback');
+            const options = card.querySelectorAll('.option-item');
+
+            // Reset classes first
+            options.forEach(opt => {
+                opt.classList.remove('correct-choice', 'incorrect-choice');
+            });
+
+            if (selectedInput) {
+                const userAnswer = selectedInput.value;
+                if (userAnswer === correctAnswer) {
+                    score++;
+                    feedbackDiv.textContent = "Chính xác! 🎉";
+                    feedbackDiv.className = "feedback correct-text";
+                    // highlight user's correct option
+                    selectedInput.closest('.option-item').classList.add('correct-choice');
+                } else {
+                    feedbackDiv.textContent = `Chưa đúng! Đáp án chính xác là ${correctAnswer}.`;
+                    feedbackDiv.className = "feedback incorrect-text";
+                    // highlight user's incorrect option
+                    selectedInput.closest('.option-item').classList.add('incorrect-choice');
+                    // highlight the correct option too
+                    options.forEach(opt => {
+                        if(opt.querySelector('input').value === correctAnswer) {
+                            opt.classList.add('correct-choice');
+                        }
+                    });
+                }
+            } else {
+                unanswered++;
+                feedbackDiv.textContent = `Bạn chưa chọn đáp án. Đáp án chính xác là ${correctAnswer}.`;
+                feedbackDiv.className = "feedback incorrect-text";
+                // highlight correct option
+                options.forEach(opt => {
+                    if(opt.querySelector('input').value === correctAnswer) {
+                        opt.classList.add('correct-choice');
+                    }
+                });
+            }
+        });
+
+        // Show score board
+        const scoreBoard = document.getElementById('scoreBoard');
+        const scoreValue = document.getElementById('scoreValue');
+        scoreBoard.style.display = 'block';
+        
+        let percentage = Math.round((score / total) * 100);
+        scoreValue.innerHTML = `Kết quả: ${score}/${total} câu đúng (${percentage}%)` + 
+            (unanswered > 0 ? `<br><small style="color: #e74c3c; font-size: 11pt;">Lưu ý: Có ${unanswered} câu chưa trả lời</small>` : '');
+        
+        // Scroll to top to see score
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function resetQuiz() {
+        document.getElementById('quizForm').reset();
+        
+        // Hide score board
+        document.getElementById('scoreBoard').style.display = 'none';
+
+        // Clear highlight styles & feedback
+        const questions = document.querySelectorAll('.question-card');
+        questions.forEach(card => {
+            const feedbackDiv = card.querySelector('.feedback');
+            feedbackDiv.textContent = '';
+            feedbackDiv.className = 'feedback';
+            
+            const options = card.querySelectorAll('.option-item');
+            options.forEach(opt => {
+                opt.classList.remove('correct-choice', 'incorrect-choice');
+            });
+        });
+    }
+</script>
+
+</body>
+</html>
